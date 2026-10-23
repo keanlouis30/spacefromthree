@@ -1,0 +1,33 @@
+# Install to /etc/systemd/system/spacefromthree.service
+# Replace YOUR_USER with the user that owns the git clone (the one that runs scripts/deploy.sh).
+#   sed "s/YOUR_USER/$USER/g" deploy/spacefromthree.service | sudo tee /etc/systemd/system/spacefromthree.service
+#   sudo systemctl daemon-reload && sudo systemctl enable spacefromthree
+[Unit]
+Description=Space From Three (Next.js) at spacefromthree.keanrosales.com
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+# scripts/deploy.sh publishes each build here and flips the `current` symlink.
+WorkingDirectory=/srv/spacefromthree/current
+Environment=NODE_ENV=production
+Environment=PORT=4013
+# Listen on localhost only: Caddy (port 4003) is the only thing that talks to it.
+Environment=HOSTNAME=127.0.0.1
+# Optional secrets (Supabase keys etc.). The leading "-" means the service still starts without it.
+EnvironmentFile=-/etc/spacefromthree/spacefromthree.env
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target
