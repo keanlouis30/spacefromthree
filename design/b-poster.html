@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space From Three · B The Poster Wall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3efde; --paper-2:#e6e0c8; --ink:#0f0f0c; --green:#0a6b3b; --gold:#f2b705; --purple:#5b22b5;
+  --muted:#4a473b; --muted-on-ink:#bdb8a0;
+  --poster:'Big Shoulders Display','Archivo Narrow',Impact,sans-serif; --body:'Archivo',Arial,sans-serif;
+  --gutter:clamp(16px,4vw,48px);
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--gutter)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;font:900 16px var(--poster);letter-spacing:.14em;text-transform:uppercase;padding:12px 24px;background:var(--gold);color:var(--ink);border:0;text-decoration:none;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.btn:hover{background:var(--paper);color:var(--ink);transform:translateY(-2px)}
+.btn.ink{background:var(--ink);color:var(--paper)} .btn.ink:hover{background:var(--gold);color:var(--ink)}
+.btn.green{background:var(--green);color:var(--paper)} .btn.green:hover{background:var(--gold);color:var(--ink)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.btn:focus-visible{outline-color:var(--ink)}
+.on-ink :focus-visible{outline-color:var(--gold)}
+
+/* FIRST SCREEN: masthead + hero fill the viewport exactly */
+.screen{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+header{border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:900 32px var(--body);font-stretch:125%;letter-spacing:-.02em;line-height:1}
+.logo small{display:block;font-size:12px;letter-spacing:.3em;font-weight:700}
+nav ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none;padding:0;font:800 15px var(--poster);letter-spacing:.14em;text-transform:uppercase}
+nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:currentColor}
+.hero{flex:1;display:flex}
+.hero-in{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;padding-bottom:clamp(20px,4vh,44px)}
+.paren{position:absolute;top:calc(50% - 38px);transform:translateY(-50%);height:clamp(220px,58%,600px);width:auto}
+.paren.l{left:var(--gutter);fill:var(--ink)}
+.paren.r{right:var(--gutter);fill:var(--green);transform:translateY(-50%) scaleX(-1)}
+.hero-copy{grid-column:1/-1;align-self:center;justify-self:center;text-align:center;padding:clamp(24px,5vh,56px) clamp(64px,13vw,200px) 0}
+.hero-copy h1{font:900 clamp(52px,9.2vw,150px)/.84 var(--poster);text-transform:uppercase;text-wrap:balance}
+.hero-copy h1 span{color:var(--green)}
+.hero-copy p{margin:20px auto 0;max-width:46ch;font-size:clamp(16px,1.4vw,19px);color:var(--muted)}
+.act{display:flex;flex-direction:column;gap:10px;max-width:340px}
+.act.l{justify-self:start;grid-column:1;align-items:flex-start}
+.act.r{justify-self:end;grid-column:2;align-items:flex-end;text-align:right}
+.act span{font:800 15px var(--poster);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.act .btn{min-width:220px}
+
+/* STORY PANELS */
+.panels{display:grid;grid-template-columns:repeat(12,1fr);border-top:2px solid var(--ink)}
+.panel{padding:clamp(24px,3.4vw,48px);min-height:clamp(320px,36vw,500px);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;position:relative;overflow:hidden;transition:filter .3s}
+.panel:hover{filter:brightness(1.08)}
+.panel>div,.panel>.tag{position:relative}
+.panel h2{font:900 clamp(40px,5.8vw,92px)/.86 var(--poster);text-transform:uppercase;text-wrap:balance}
+.panel p{max-width:40ch;font-size:16px;margin-top:14px}
+.panel .tag{font:800 15px var(--poster);letter-spacing:.2em;text-transform:uppercase}
+.panel .go{font:900 15px var(--poster);letter-spacing:.2em;text-transform:uppercase;margin-top:20px}
+.panel .ghostnum{position:absolute;right:-2%;bottom:-8%;font:900 clamp(180px,28vw,420px)/.7 var(--poster);color:var(--paper);opacity:.18;pointer-events:none;user-select:none}
+.p-purple{background:var(--purple);color:var(--paper);grid-column:span 5} .p-gold{background:var(--gold);grid-column:span 7}
+.p-ink{background:var(--ink);color:var(--paper);grid-column:span 4;--tag:var(--gold)} .p-paper{background:var(--paper-2);grid-column:span 4} .p-green{background:var(--green);color:var(--paper);grid-column:span 4}
+.p-ink .tag{color:var(--gold)}
+.play{width:56px;height:56px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;margin-bottom:18px}
+.play::before{content:"";border-left:16px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+
+/* RECAP */
+.recap{border-top:2px solid var(--ink);padding:clamp(40px,6vw,88px) 0}
+.recap .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start}
+.recap h2{font:900 clamp(52px,8.4vw,132px)/.84 var(--poster);text-transform:uppercase;margin-top:-.04em}
+.recap p{margin-top:20px;max-width:46ch;font-size:17px;color:var(--muted)}
+table.stand{width:100%;border-collapse:collapse;font:800 clamp(22px,2.6vw,34px) var(--poster);letter-spacing:.04em;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.stand th{font:800 14px var(--poster);letter-spacing:.18em;text-align:left;color:var(--muted);padding:0 0 8px;border-bottom:4px solid var(--ink)}
+.stand th:last-child{text-align:right}
+.stand td{padding:6px 0;border-bottom:2px solid var(--ink)}
+.stand td:last-child{text-align:right} .stand td:first-child{width:44px;color:var(--muted)}
+.stand .sw{display:inline-block;width:.6em;height:.6em;margin-right:.4em;border:2px solid var(--ink)}
+
+/* DRAFT ROOM */
+.draft{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,104px) 0}
+.draft .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.draft h2{font:900 clamp(56px,11vw,180px)/.8 var(--poster);text-transform:uppercase;text-wrap:balance}
+.draft h2 span{color:var(--gold)}
+.dtop{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap}
+.dtop p{max-width:42ch;font-size:17px;color:var(--muted-on-ink)}
+.picker{display:flex;gap:10px}
+.picker button{font:900 28px var(--poster);letter-spacing:.1em;min-height:48px;padding:10px 34px;background:transparent;color:var(--paper);border:2px solid var(--paper);cursor:pointer;transition:background .2s,color .2s}
+.picker button.is-on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.picker button.is-on:focus-visible{outline-color:var(--paper)}
+.room{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border:2px solid var(--paper);min-width:0;overflow:hidden}
+.room-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;background:var(--gold);color:var(--ink);flex-wrap:wrap}
+.otc{font:900 clamp(20px,2.6vw,34px) var(--poster);letter-spacing:.06em;text-transform:uppercase}
+.clock{font:900 clamp(44px,6vw,80px)/.8 var(--poster);font-variant-numeric:tabular-nums}
+.clock.is-low{color:#8f1d16}
+.tick{grid-column:1/-1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--paper)}
+.tick li{padding:12px 20px;border-right:1px solid rgba(243,239,222,.3);display:grid;gap:0}
+.tick li:last-child{border:0}
+.tick em{font-style:normal;font:800 14px var(--poster);letter-spacing:.14em;color:var(--gold)}
+.tick b{font:900 26px var(--poster);letter-spacing:.04em;text-transform:uppercase} .tick span{font-size:12px;color:var(--muted-on-ink)}
+table.pool{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pool th{font:800 13px var(--poster);letter-spacing:.16em;text-transform:uppercase;text-align:right;padding:10px 8px;color:var(--muted-on-ink);border-bottom:2px solid var(--paper)}
+.pool th:nth-child(2){text-align:left}
+.pool td{padding:12px 8px;border-bottom:1px solid rgba(243,239,222,.2);text-align:right;font-size:15px}
+.pool td.c-name{text-align:left}
+.c-name b{display:block;font:900 24px/1 var(--poster);letter-spacing:.04em;text-transform:uppercase}
+.c-name span{font-size:12px;color:var(--muted-on-ink)}
+.c-rank{width:34px;text-align:center !important;font:800 18px var(--poster);color:var(--muted-on-ink)}
+.c-fp{font:900 24px var(--poster);color:var(--gold)}
+.draft-btn{font:900 14px var(--poster);letter-spacing:.16em;text-transform:uppercase;min-height:40px;padding:8px 16px;background:var(--paper);color:var(--ink);border:0;cursor:pointer}
+.draft-btn:hover{background:var(--gold)}
+.is-gone td{opacity:.5} .gone{font:800 14px var(--poster);letter-spacing:.14em;color:var(--muted-on-ink)}
+aside.mine{border-left:2px solid var(--paper);padding:14px 18px;align-self:stretch}
+aside.mine h3{font:900 22px var(--poster);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.ros{list-style:none;padding:0;display:grid;align-content:start}
+.ros li{display:grid;grid-template-columns:34px 1fr;align-items:baseline;padding:14px 0;border-bottom:1px dashed rgba(243,239,222,.3)}
+.ros i{font:800 16px var(--poster);font-style:normal;color:var(--gold);letter-spacing:.1em}
+.ros b{font:900 22px var(--poster);text-transform:uppercase;letter-spacing:.04em} .ros span{font-size:12px;color:var(--muted-on-ink);margin-left:8px}
+.ros .empty{color:#9d9983;margin:0;font-size:14px}
+.sample{font-size:13px;color:var(--muted-on-ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.draft .btn.line:hover{background:var(--paper);color:var(--ink)}
+
+footer{border-top:2px solid var(--ink);padding:36px 0 44px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;font-size:14px}
+footer .logo b{font-size:28px}
+footer p{color:var(--muted);margin-top:10px;max-width:36ch}
+footer h3{font:800 14px var(--poster);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+footer ul{list-style:none;padding:0;display:grid;gap:6px}
+footer li a{text-underline-offset:3px}
+footer .credit{grid-column:1/-1;border-top:1px solid var(--ink);padding-top:16px;font-size:13px;color:var(--muted)}
+
+@media (max-width:900px){
+  nav{display:none}
+  .btn.line .long{display:none}
+  .hero-copy{padding:20px 44px 0}
+  .hero-copy h1{font-size:clamp(48px,15vw,92px)}
+  .paren{height:34%;top:calc(50% - 60px)}
+  .paren.l{left:10px} .paren.r{right:10px}
+  .hero-in{grid-template-rows:1fr auto;gap:0 10px}
+  .act{max-width:none;width:100%}
+  .act span{display:none}
+  .act .btn{min-width:0;width:100%;padding:12px 8px;font-size:15px}
+  .act.l,.act.r{align-items:stretch}
+  .panels{grid-template-columns:1fr} .panels .panel{grid-column:auto;min-height:280px}
+  .recap .wrap{grid-template-columns:1fr}
+  .room{grid-template-columns:minmax(0,1fr)} aside.mine{border-left:0;border-top:2px solid var(--paper)}
+  .tick li{padding:10px 12px} .tick b{font-size:20px}
+  footer .wrap{grid-template-columns:1fr 1fr} footer .wrap>div:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+  header .logo small{display:none}
+  header .btn{white-space:nowrap;min-height:44px;padding:8px 16px}
+  .pool th:nth-child(4),.pool td:nth-child(4),.pool th:nth-child(5),.pool td:nth-child(5){display:none}
+  .pool td{padding:10px 6px} .draft-btn{min-height:44px}
+  .picker button{padding:10px 24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="screen">
+<header><div class="wrap">
+  <a class="logo" href="#"><b>(sf3)</b><span><small>SPACE FROM 3</small></span></a>
+  <nav aria-label="Main"><ul><li><a href="#stories">Stories</a></li><li><a href="#recap">Standings</a></li><li><a href="#draft">Fantasy</a></li></ul></nav>
+  <a class="btn line" href="#draft">Sign in<span class="long">&nbsp;with Google</span></a>
+</div></header>
+
+<section class="hero" aria-label="Space From Three"><div class="wrap hero-in">
+  <svg class="paren l" viewBox="0 0 200 800" aria-hidden="true"><path d="M190 0C30 190 30 610 190 800L110 800C-30 600-30 200 110 0Z"/></svg>
+  <svg class="paren r" viewBox="0 0 200 800" aria-hidden="true"><path d="M190 0C30 190 30 610 190 800L110 800C-30 600-30 200 110 0Z"/></svg>
+  <div class="hero-copy">
+    <h1>A <span>third</span> space for sports</h1>
+    <p>Not home, not the arena. A carefully crafted place where UAAP and NCAA fans read, watch, and draft together.</p>
+  </div>
+  <div class="act l"><span>Stories · Recaps · Video</span><a class="btn ink" href="#stories">Read the stories</a></div>
+  <div class="act r"><span>UAAP · NCAA · Private leagues</span><a class="btn green" href="#draft">Start a draft</a></div>
+</div></section>
+</div>
+
+<main>
+<section id="stories" class="panels" aria-label="Stories">
+  <a class="panel p-purple" href="#"><span class="tag">Feature</span><div><h2>Mamba moments</h2><p>A career in numbers: 5 titles, 2 Finals MVPs, 81 points in a night.</p><div class="go">Read →</div></div><span class="ghostnum" aria-hidden="true">24</span></a>
+  <a class="panel p-gold" href="#"><span class="tag">Analysis</span><div><h2>Anatomy of a superteam</h2><p>Big names attract attention. Few make a splash in the playoffs. Here is why these squads defined a generation.</p><div class="go">Read →</div></div></a>
+  <a class="panel p-ink" href="#"><span class="tag">Recap</span><div><h2>UAAP 89 week 1</h2><p>Early guess on the Final 4, with key points for notable squads.</p><div class="go">Read →</div></div></a>
+  <a class="panel p-paper" href="#"><span class="tag">National team</span><div><h2>New age Gilas</h2><p>Back-to-back statement wins in Window 4 without a naturalized player.</p><div class="go">Read →</div></div></a>
+  <a class="panel p-green" href="#"><span class="tag">Video</span><div><div class="play" aria-hidden="true"></div><h2>Weekend in 60 seconds</h2><p>Highlights and breakdowns from every game day.</p><div class="go">Watch →</div></div></a>
+</section>
+
+<section class="recap" id="recap"><div class="wrap">
+  <div><h2>Weekend recap</h2><p>Everything you missed this week at the U. Stakes continue to rise as parity now reigns over the league, with FEU the only team to lose just one game.</p></div>
+  <table class="stand"><thead><tr><th></th><th>UAAP 89 · Men's</th><th>W–L</th></tr></thead><tbody>
+    <tr><td>1</td><td><i class="sw" style="background:#0a6b3b"></i>FEU</td><td>4–1</td></tr>
+    <tr><td>2</td><td><i class="sw" style="background:#14217a"></i>NU</td><td>4–2</td></tr>
+    <tr><td>3</td><td><i class="sw" style="background:#6e1a28"></i>UP</td><td>3–2</td></tr>
+    <tr><td>4</td><td><i class="sw" style="background:#3a6fd0"></i>ADU</td><td>3–2</td></tr>
+    <tr><td>5</td><td><i class="sw" style="background:#0a6b3b"></i>DLSU</td><td>3–3</td></tr>
+    <tr><td>6</td><td><i class="sw" style="background:#14217a"></i>ADMU</td><td>3–3</td></tr>
+    <tr><td>7</td><td><i class="sw" style="background:#f2b705"></i>UST</td><td>2–3</td></tr>
+    <tr><td>8</td><td><i class="sw" style="background:#c0392b"></i>UE</td><td>0–6</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="draft on-ink" id="draft" data-draft><div class="wrap">
+  <h2>You're on the <span>clock.</span></h2>
+  <div class="dtop">
+    <p>Draft real <span class="js-league-name">UAAP</span> players on real box scores. Private leagues, snake order, one minute a pick.</p>
+    <div class="picker" role="group" aria-label="League"><button type="button" data-league="uaap">UAAP</button><button type="button" data-league="ncaa">NCAA</button></div>
+  </div>
+  <div class="room" aria-label="Draft room preview">
+    <div class="room-head"><div class="otc">On the clock · Rebound Szn · Pick 1.04</div><div class="clock js-clock" aria-label="Pick timer">0:47</div></div>
+    <ul class="tick js-ticker" aria-label="Latest picks"></ul>
+    <table class="pool"><thead><tr><th></th><th>Player · <span class="js-season">Season 89</span></th><th>PPG</th><th>RPG</th><th>APG</th><th>FP</th><th></th></tr></thead><tbody class="js-pool"></tbody></table>
+    <aside class="mine"><h3>My team</h3><ul class="ros js-roster"></ul></aside>
+  </div>
+  <div class="cta-row"><a class="btn" href="#">Start a league</a><a class="btn line" href="#">Join with a code</a></div>
+  <p class="sample">Sample data. Stats and team names are placeholders until the livestats sync is built.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#"><b>(sf3)</b><span><small>SPACE FROM 3</small></span></a><p>A carefully crafted third space for sports.</p></div>
+  <div><h3>Explore</h3><ul><li><a href="#stories">Stories</a></li><li><a href="#recap">Standings</a></li><li><a href="#draft">Fantasy draft</a></li></ul></div>
+  <div><h3>Follow</h3><ul><li><a href="https://www.instagram.com/spacefromthree">Instagram @spacefromthree</a></li></ul></div>
+  <div class="credit">Stats from uaap.livestats.ph and ncaa.livestats.ph.</div>
+</div></footer>
+<script src="shared.js"></script>
+</body>
+</html>

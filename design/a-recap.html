@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space From Three · A The Recap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3efde; --paper-2:#eae5d0; --ink:#15140f; --ink-2:#4a473b; --rule:#15140f;
+  --green:#0a6b3b; --navy:#1b2a86; --gold:#c9991b; --purple:#6a2cc4; --maroon:#7a1f2b;
+  --wide: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper)}
+body{font-family:var(--wide);font-stretch:100%;color:var(--ink);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mast-strip{border-bottom:2px solid var(--rule);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.mast-strip .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+header.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font-stretch:125%;font-weight:900;font-size:34px;letter-spacing:-.02em;line-height:1}
+.logo small{font-size:12px;letter-spacing:.3em;font-weight:700;display:block;margin-top:4px}
+nav ul{display:flex;gap:clamp(14px,2.4vw,30px);list-style:none;padding:0;font-stretch:112%;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+nav a{text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}
+nav a:hover{border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 13px var(--wide);font-stretch:112%;text-transform:uppercase;letter-spacing:.05em;padding:13px 20px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);text-decoration:none;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.btn:hover{background:var(--green);border-color:var(--green)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule-2{border-top:2px solid var(--rule)}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:0;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.hero-main{padding:clamp(24px,4vw,48px) clamp(16px,3vw,40px) clamp(28px,4vw,48px) 0;border-right:2px solid var(--rule)}
+.hero h1{font-stretch:125%;font-weight:900;font-size:clamp(40px,7.4vw,104px);line-height:.92;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.hero h1 .g{color:var(--green)}
+.hero p.lede{max-width:56ch;font-size:clamp(16px,1.5vw,19px);margin-top:22px;color:var(--ink-2)}
+.hero p.lede b{color:var(--navy)}
+.hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.jersey{display:flex;align-items:flex-end;gap:8px;margin-top:34px;font-stretch:125%;font-weight:900;line-height:.8;font-size:clamp(90px,14vw,190px);letter-spacing:-.05em}
+.jersey span:nth-child(1){color:var(--navy)}
+.jersey span:nth-child(2){color:var(--green);margin-left:-.12em}
+.jersey figcaption{font-size:12px;letter-spacing:.06em;font-stretch:100%;font-weight:600;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px 12px;line-height:1.3;max-width:20ch}
+.hero-side{padding:clamp(24px,4vw,40px) 0 clamp(24px,4vw,40px) clamp(16px,3vw,36px)}
+.hero-side h2{font-stretch:125%;font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:-.01em}
+table.stand{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+.stand td{padding:9px 0;border-bottom:1px solid rgba(21,20,15,.25);font-weight:700;font-stretch:112%}
+.stand td:first-child{width:28px;color:var(--ink-2);font-weight:600}
+.stand td:last-child{text-align:right}
+.stand tr:first-child td{border-top:2px solid var(--ink)}
+.chip{display:inline-block;width:12px;height:12px;margin-right:10px;vertical-align:-1px;border:2px solid var(--ink)}
+.note{font-size:12px;color:var(--ink-2);margin-top:12px}
+
+/* ARTICLES */
+section{padding:clamp(40px,6vw,76px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-stretch:125%;font-weight:900;font-size:clamp(28px,4vw,52px);letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.sec-head a{font-size:13px;font-weight:700;font-stretch:112%;text-transform:uppercase;letter-spacing:.06em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--rule);border-left:2px solid var(--rule)}
+.post{padding:20px 20px 26px;border-right:2px solid var(--rule);border-bottom:2px solid var(--rule);display:flex;flex-direction:column;gap:12px;text-decoration:none;min-height:340px;transition:background .25s}
+.post:hover{background:var(--paper-2)}
+.post .strip{font-size:12px;letter-spacing:.22em;font-weight:700;text-transform:uppercase;text-align:center;color:var(--ink-2)}
+.post h3{font-stretch:125%;font-weight:900;font-size:clamp(22px,2.3vw,32px);line-height:.98;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
+.post p{font-size:15px;color:var(--ink-2);max-width:42ch}
+.post .meta{margin-top:auto;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:flex;justify-content:space-between}
+.post .big{font-stretch:125%;font-weight:900;font-size:84px;line-height:.8;letter-spacing:-.05em;margin-top:auto}
+.post.wide{grid-column:span 2}
+.t-green h3{color:var(--green)} .t-navy h3{color:var(--navy)} .t-purple h3{color:var(--purple)} .t-maroon h3{color:var(--maroon)}
+.vid{position:relative;aspect-ratio:16/9;background:var(--ink);color:var(--paper);display:grid;place-items:center;overflow:hidden}
+.vid::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(243,239,222,.06) 14px 15px)}
+.play{width:64px;height:64px;border:3px solid var(--paper);border-radius:50%;display:grid;place-items:center;z-index:1}
+.play::before{content:"";border-left:18px solid var(--paper);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.vid span{position:absolute;left:14px;bottom:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;z-index:1}
+
+/* DRAFT */
+.draft{background:var(--ink);color:var(--paper)}
+.draft .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,64px);align-items:start}
+.draft h2{font-stretch:125%;font-weight:900;font-size:clamp(36px,5.4vw,76px);letter-spacing:-.035em;line-height:.92;text-transform:uppercase;text-wrap:balance}
+.draft h2 em{font-style:normal;color:var(--gold)}
+.draft .copy p{max-width:44ch;margin-top:20px;color:#d9d4bd;font-size:17px}
+.draft .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)} .draft .btn:hover{background:var(--gold);border-color:var(--gold)}
+.draft .btn.ghost{background:transparent;color:var(--paper)} .draft .btn.ghost:hover{background:var(--paper);color:var(--ink)}
+.picker{display:flex;margin-top:30px;border:2px solid var(--paper);width:fit-content}
+.picker button{font:800 14px var(--wide);font-stretch:125%;letter-spacing:.06em;padding:12px 26px;background:transparent;color:var(--paper);border:0;cursor:pointer;transition:background .2s,color .2s}
+.picker button.is-on{background:var(--paper);color:var(--ink)}
+.steps{list-style:none;padding:0;margin-top:30px;display:grid;gap:12px;font-size:15px;color:#d9d4bd}
+.steps li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.steps b{color:var(--gold);font-stretch:125%}
+.room{background:var(--paper);color:var(--ink);border:2px solid var(--paper)}
+.room-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.room-top .otc{font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:-.01em}
+.room-top .otc span{color:var(--green)}
+.clock{font-stretch:125%;font-weight:900;font-size:34px;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.03em}
+.clock.is-low{color:#b3261e}
+.tick{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink);font-size:12px}
+.tick li{padding:10px 14px;border-right:1px solid rgba(21,20,15,.3);display:grid;gap:1px}
+.tick li:last-child{border-right:0}
+.tick em{font-style:normal;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tick b{font-stretch:112%;font-weight:800;font-size:15px}
+.tick span{color:var(--ink-2)}
+.room-body{display:grid;grid-template-columns:1.6fr 1fr}
+table.pool{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.pool th{text-align:right;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:8px 6px;border-bottom:2px solid var(--ink);color:var(--ink-2)}
+.pool th:nth-child(2){text-align:left}
+.pool td{padding:9px 6px;border-bottom:1px solid rgba(21,20,15,.2);text-align:right}
+.pool td.c-name{text-align:left}
+.c-name b{display:block;font-stretch:112%;font-weight:800;font-size:14px}
+.c-name span{font-size:12px;color:var(--ink-2)}
+.c-rank{color:var(--ink-2);width:24px;text-align:center !important}
+.c-fp{font-weight:800;color:var(--green)}
+.draft-btn{font:800 12px var(--wide);font-stretch:112%;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;background:var(--ink);color:var(--paper);border:0;cursor:pointer}
+.draft-btn:hover{background:var(--green)}
+aside.mine{border-left:2px solid var(--ink);padding:10px 14px}
+aside.mine h4{font-stretch:125%;font-weight:900;font-size:13px;text-transform:uppercase;margin:6px 0 8px}
+.ros{list-style:none;padding:0;display:grid;gap:6px;font-size:13px}
+.ros li{display:grid;grid-template-columns:26px 1fr;align-items:baseline;gap:6px;padding:5px 0;border-bottom:1px dashed rgba(21,20,15,.3)}
+.ros i{font-style:normal;font-weight:800;font-size:12px;color:var(--ink-2)}
+.ros b{font-stretch:112%} .ros span{font-size:12px;color:var(--ink-2);margin-left:6px}
+.ros .empty{color:#8a8672}
+.sample{font-size:12px;color:#a9a58f;margin-top:10px}
+footer{border-top:2px solid var(--ink);padding:28px 0 40px;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr} .hero-main{border-right:0;border-bottom:2px solid var(--rule);padding-right:0}
+  .hero-side{padding-left:0}
+  .grid3{grid-template-columns:1fr} .post.wide{grid-column:auto}
+  .draft .wrap{grid-template-columns:1fr}
+  .room-body{grid-template-columns:1fr} aside.mine{border-left:0;border-top:2px solid var(--ink)}
+  nav ul{gap:14px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+.is-gone td{opacity:.5}.gone{font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="mast-strip"><div class="wrap"><span>A digital third space for sports</span><span>UAAP · NCAA · Fantasy</span></div></div>
+<header class="mast"><div class="wrap">
+  <a class="logo" href="#"><b>(sf3)</b><span><small>SPACE FROM 3</small></span></a>
+  <nav aria-label="Main"><ul><li><a href="#stories">Stories</a></li><li><a href="#videos">Videos</a></li><li><a href="#draft">Fantasy</a></li><li><a href="#">UAAP</a></li><li><a href="#">NCAA</a></li></ul></nav>
+  <a class="btn ghost" href="#draft">Sign in with Google</a>
+</div></header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-main">
+      <h1>Ateneo / <span class="g">La Salle</span> #100</h1>
+      <p class="lede">The latest iteration of college basketball's greatest rivalry matched all expectations. Hyped up crowd, taunting, technical fouls, clutch shots and just a good ol' slugfest between <b>ADMU</b> and DLSU.</p>
+      <div class="hero-cta"><a class="btn" href="#stories">Read the recap</a><a class="btn ghost" href="#draft">Draft your team</a></div>
+      <figure class="jersey" aria-hidden="true"><span>1</span><span>3</span><figcaption>Photo cut-out goes here. Jersey numerals stand in.</figcaption></figure>
+    </div>
+    <aside class="hero-side">
+      <h2>UAAP 89 · Standings</h2>
+      <table class="stand"><tbody>
+        <tr><td>1</td><td><i class="chip" style="background:#0a6b3b"></i>FEU</td><td>4–1</td></tr>
+        <tr><td>2</td><td><i class="chip" style="background:#1b2a86"></i>NU</td><td>4–2</td></tr>
+        <tr><td>3</td><td><i class="chip" style="background:#7a1f2b"></i>UP</td><td>3–2</td></tr>
+        <tr><td>4</td><td><i class="chip" style="background:#3a6fd0"></i>ADU</td><td>3–2</td></tr>
+        <tr><td>5</td><td><i class="chip" style="background:#0a6b3b"></i>DLSU</td><td>3–3</td></tr>
+        <tr><td>6</td><td><i class="chip" style="background:#1b2a86"></i>ADMU</td><td>3–3</td></tr>
+        <tr><td>7</td><td><i class="chip" style="background:#c9991b"></i>UST</td><td>2–3</td></tr>
+        <tr><td>8</td><td><i class="chip" style="background:#c0392b"></i>UE</td><td>0–6</td></tr>
+      </tbody></table>
+      <p class="note">From the Weekend Recap. Live standings will sync from uaap.livestats.ph.</p>
+    </aside>
+  </div>
+</div>
+
+<section id="stories"><div class="wrap">
+  <div class="sec-head"><h2>Latest stories</h2><a href="#">All stories →</a></div>
+  <div class="grid3">
+    <a class="post wide t-green" href="#"><div class="strip">A digital third space for sports</div><h3>UAAP Weekend Recap</h3><p>Everything you missed this week at the U. Starting from NU's clutch win, to the drama-filled new-age rivalry of DLSU–UP. Stakes continue to rise as parity now reigns over the league with FEU being the only team to lose just one game.</p><div class="meta"><span>Recap</span><span>Read →</span></div></a>
+    <a class="post t-purple" href="#"><div class="strip">A digital third space for sports</div><h3>Mamba Moments</h3><div class="big" style="color:var(--purple)">24</div><div class="meta"><span>Feature</span><span>Read →</span></div></a>
+    <a class="post t-navy" href="#"><div class="strip">A digital third space for sports</div><h3>Rivalry Resurgence</h3><p>The age-old rivalry of Taft and Katipunan clash for the hundredth time tonight. The last time they went at it, DLSU knocked ADMU out of the F4.</p><div class="meta"><span>Preview</span><span>Read →</span></div></a>
+    <a class="post t-maroon" href="#"><div class="strip">A digital third space for sports</div><h3>UAAP 89 Week 1 Recap</h3><p>Key players, clutch moments, schemes and tactics. Here's an early guess on the Final 4, along with key points for notable squads.</p><div class="meta"><span>Recap</span><span>Read →</span></div></a>
+    <a class="post" href="#"><div class="strip">A digital third space for sports</div><h3>New Age Gilas</h3><p>The National Team played without a naturalized player and showcased a new brand of basketball with a variety of lineups and schemes.</p><div class="meta"><span>Analysis</span><span>Read →</span></div></a>
+  </div>
+</div></section>
+
+<section id="videos" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Watch</h2><a href="#">All videos →</a></div>
+  <div class="grid3" style="grid-template-columns:repeat(3,1fr)">
+    <a class="post" href="#" style="min-height:0;padding:0"><div class="vid"><div class="play"></div><span>Placeholder · video thumbnail</span></div><div style="padding:16px 20px 22px"><h3 style="font-size:20px">Anatomy of a Superteam</h3></div></a>
+    <a class="post" href="#" style="min-height:0;padding:0"><div class="vid"><div class="play"></div><span>Placeholder · video thumbnail</span></div><div style="padding:16px 20px 22px"><h3 style="font-size:20px">Final 4 predictions</h3></div></a>
+    <a class="post" href="#" style="min-height:0;padding:0"><div class="vid"><div class="play"></div><span>Placeholder · video thumbnail</span></div><div style="padding:16px 20px 22px"><h3 style="font-size:20px">Weekend in 60 seconds</h3></div></a>
+  </div>
+</div></section>
+
+<section class="draft" id="draft" data-draft><div class="wrap">
+  <div class="copy">
+    <h2>Draft with the <em>barkada.</em></h2>
+    <p>Pick a league. Make a room. Draft real <span class="js-league-name">UAAP</span> players on real box scores, snake order, 60-second clock.</p>
+    <div class="picker" role="group" aria-label="League"><button type="button" data-league="uaap">UAAP</button><button type="button" data-league="ncaa">NCAA</button></div>
+    <ol class="steps"><li><b>1</b><span>Sign in with Google.</span></li><li><b>2</b><span>Create a league, send the invite link.</span></li><li><b>3</b><span>Draft live, set your queue, win the group chat.</span></li></ol>
+    <div style="display:flex;gap:12px;margin-top:30px;flex-wrap:wrap"><a class="btn" href="#">Start a league</a><a class="btn ghost" href="#">Join with a code</a></div>
+  </div>
+  <div class="room" aria-label="Draft room preview">
+    <div class="room-top"><div class="otc">On the clock · <span>Rebound Szn</span> · Pick 1.04</div><div class="clock js-clock" aria-label="Pick timer">0:47</div></div>
+    <ul class="tick js-ticker"></ul>
+    <div class="room-body">
+      <table class="pool"><thead><tr><th></th><th>Player · <span class="js-season">Season 89</span></th><th>PPG</th><th>RPG</th><th>APG</th><th>FP</th><th></th></tr></thead><tbody class="js-pool"></tbody></table>
+      <aside class="mine"><h4>My team</h4><ul class="ros js-roster"></ul></aside>
+    </div>
+  </div>
+  <p class="sample" style="grid-column:1/-1">Draft room is a sample. Stats and fantasy team names are placeholders until the livestats sync is built.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>(sf3) Space From Three · a carefully crafted third space for sports</span><span>Stats from uaap.livestats.ph and ncaa.livestats.ph</span></div></footer>
+<script src="shared.js"></script>
+</body>
+</html>
