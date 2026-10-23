@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-10-23T09:00:37.443Z",
+        "reason": "assistant: the 10px borders are the CSS triangle in the .play button's ::before, which has no border-radius; the radius belongs to its circular parent"
+      }
+    ]
+  }
+}
