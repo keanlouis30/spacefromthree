@@ -3,10 +3,13 @@ import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SCHOOL_KEY } from '@/lib/schools';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { default: 'Space From Three', template: '%s · Space From Three' },
-  description: 'A carefully crafted third space for sports. Stories and reels on the UAAP, Gilas, and more.',
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
 };
 export const viewport: Viewport = { themeColor: '#f3efde', width: 'device-width', initialScale: 1 };
 

@@ -1,5 +1,9 @@
+import type { Metadata } from 'next';
 import { ReelIndex } from '@/components/ReelIndex';
 import { Showcase } from '@/components/Showcase';
+import { SITE_DESCRIPTION, pageMeta } from '@/lib/seo';
+
+export const metadata: Metadata = pageMeta({ description: SITE_DESCRIPTION, path: '/' });
 
 export default function Home() {
   return (

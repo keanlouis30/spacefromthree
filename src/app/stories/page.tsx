@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { STORIES } from '@/lib/stories';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = { title: 'Stories' };
+export const metadata: Metadata = pageMeta({ title: 'Stories', description: 'Recaps, previews, and features on UAAP, NCAA, and the national team. Written by Space From Three.', path: '/stories' });
 
 export default function StoriesPage() {
   return (

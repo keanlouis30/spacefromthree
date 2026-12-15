@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { ReelGrid } from '@/components/ReelGrid';
 import { INSTAGRAM_URL, REELS } from '@/lib/reels';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = { title: 'Reels', description: 'Every Space From Three reel: UAAP recaps, previews, and Gilas breakdowns.' };
+export const metadata: Metadata = pageMeta({ title: 'Reels', description: 'Every Space From Three reel: UAAP recaps, previews, and Gilas breakdowns. Watch them right here.', path: '/reels' });
 
 export default function ReelsPage() {
   return (

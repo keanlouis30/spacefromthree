@@ -24,6 +24,10 @@ Open http://localhost:3000.
 
 Then deploy. On the homepage a reel opens on Instagram; `/reels` plays them in place through Instagram's official embed, which loads Instagram's script.
 
+## Link previews
+
+Shared links show a title, a description and a 1200x630 card. Page text comes from `pageMeta()` in `src/lib/seo.ts`; a story's description is its `blurb`. The card itself is drawn in `src/lib/og.tsx` from the three newest reels, so it updates when you add one.
+
 ## School colours
 
 Visitors can recolour the site for any of the eight UAAP schools from the header. The palettes are the `[data-school]` blocks at the top of `src/app/globals.css`; the menu list is `src/lib/schools.ts`. The colour values are close approximations, not official brand codes.
