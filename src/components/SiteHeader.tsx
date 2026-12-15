@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { INSTAGRAM_URL } from '@/lib/reels';
+import { SchoolPicker } from './SchoolPicker';
 
 export function Logo() {
   return (
@@ -22,7 +23,10 @@ export function SiteHeader() {
             <li><Link href="/#index">Index</Link></li>
           </ul>
         </nav>
-        <a className="btn line bar-cta" href={INSTAGRAM_URL}>Follow<span className="long">&nbsp;on Instagram</span></a>
+        <div className="bar-end">
+          <SchoolPicker />
+          <a className="btn line bar-cta" href={INSTAGRAM_URL}>Follow<span className="long">&nbsp;on Instagram</span></a>
+        </div>
       </div>
     </header>
   );

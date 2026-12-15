@@ -24,6 +24,10 @@ Open http://localhost:3000.
 
 Then deploy. On the homepage a reel opens on Instagram; `/reels` plays them in place through Instagram's official embed, which loads Instagram's script.
 
+## School colours
+
+Visitors can recolour the site for any of the eight UAAP schools from the header. The palettes are the `[data-school]` blocks at the top of `src/app/globals.css`; the menu list is `src/lib/schools.ts`. The colour values are close approximations, not official brand codes.
+
 ## Fantasy draft
 
 Shelved for now. The demo build (leagues, snake draft room, mock sign-in) is in git history up to commit `f0dfa3b`. `supabase/schema.sql` is kept for when it returns.
