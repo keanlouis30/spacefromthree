@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SF3 · F The Index</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* A magazine's contents page as the homepage: big rows, the cover follows the cursor. */
+.mast{padding:clamp(28px,5vw,72px) var(--gutter) 20px}
+.mast h1{font-size:clamp(68px,15.4vw,250px);text-align:justify;text-align-last:justify}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .sub{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:6px solid var(--ink);margin-top:18px;padding-top:12px;color:var(--muted)}
+.mast .sub p{max-width:52ch}
+.belt{border-block:2px solid var(--ink);overflow:hidden;background:var(--accent);color:var(--on-accent)}
+.belt div{display:flex;width:max-content;animation:run 30s linear infinite;font:900 clamp(28px,3.4vw,52px) var(--poster);text-transform:uppercase;white-space:nowrap;padding:8px 0}
+.belt span{padding:0 24px}
+.belt:hover div{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:28px var(--gutter) 16px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.list{list-style:none;padding:0 var(--gutter) 48px}
+.list li{border-top:2px solid var(--ink)}
+.list li:last-child{border-bottom:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(110px,190px) 1fr auto;align-items:center;gap:20px;padding:16px 0;text-decoration:none;position:relative}
+.row small{font:800 14px var(--poster);letter-spacing:.2em;text-transform:uppercase}
+.row .name{font-size:clamp(34px,6vw,100px);transition:transform .45s var(--ease),color .2s}
+.row .go{font:900 16px var(--poster);letter-spacing:.2em;text-transform:uppercase}
+.row .thumb{display:none}
+.list:hover .name{color:rgba(15,15,12,.22)}
+.list .row:hover .name,.list .row:focus-visible .name{color:var(--accent);transform:translateX(18px)}
+.peek{position:fixed;left:0;top:0;width:min(210px,20vw);pointer-events:none;z-index:40;opacity:0;transition:opacity .2s}
+.peek.on{opacity:1}
+.peek .cover{box-shadow:0 24px 44px -24px rgba(15,15,12,.6)}
+@media (max-width:760px),(hover:none){.row{grid-template-columns:96px 1fr}.row small,.row .go{display:none}.row .thumb{display:block;width:96px}.row .thumb .cover{padding:6px}.row .thumb .k,.row .thumb .t{display:none}.row .name{font-size:clamp(30px,8.6vw,56px)}.list:hover .name{color:inherit}.peek{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">(sf3)</a><nav><a href="#index">Index</a></nav><a class="btn line" href="https://www.instagram.com/spacefromthree/">Follow</a></header>
+<main>
+  <section class="mast">
+    <h1 class="display">Space <em>from</em> three</h1>
+    <div class="sub"><p>Not home, not the arena. A carefully crafted place where sports fans read, watch, and analyze together.</p><p>UAAP · Gilas · Features</p></div>
+  </section>
+  <div class="belt" aria-hidden="true"><div id="belt"></div></div>
+  <section id="index">
+    <div class="filters" role="group" aria-label="Filter the index" id="filters"></div>
+    <ul class="list" id="list"></ul>
+  </section>
+  <div class="peek" id="peek" aria-hidden="true"></div>
+</main>
+<footer class="foot"><span>Space From Three · a carefully crafted third space for sports</span><a href="https://www.instagram.com/spacefromthree/">@spacefromthree</a></footer>
+<script src="shared.js"></script>
+<script>
+(function(){
+  var words=SF3.reels.slice(0,4).map(function(r){return '<span>'+r.title+'</span><span aria-hidden="true">( )</span>';}).join('');
+  document.getElementById('belt').innerHTML=words+words;
+  var tones=['c-paper','c-accent','c-gold',''], marks=['24','5','34','100'];
+  var items=SF3.reels.map(function(r){return {kind:'Watch',topic:r.topic,tag:r.tag,title:r.title,href:SF3.url(r.code),cover:r};})
+    .concat(SF3.stories.map(function(s,i){return {kind:'Read',topic:'Features',tag:s.tag,title:s.title,href:'#',cover:{code:'',tag:s.tag,title:s.title,big:marks[i],tone:tones[i]}};}));
+  var list=document.getElementById('list'),peek=document.getElementById('peek');
+  function show(topic){
+    list.innerHTML=items.map(function(it,i){
+      if(topic!=='All'&&it.topic!==topic) return '';
+      return '<li><a class="row" data-i="'+i+'" href="'+it.href+'"'+(it.kind==='Watch'?' target="_blank" rel="noopener"':'')+'>'+
+        '<span class="thumb">'+SF3.cover(it.cover).replace(/<span class="ig">.*?<\/span>/,'').replace(' live"','"').replace(/^<a /,'<span ').replace(/<\/a>$/,'</span>')+'</span>'+
+        '<small>'+it.tag+'</small><span class="name display">'+it.title+'</span><span class="go">'+it.kind+' &rarr;</span></a></li>';
+    }).join('');
+  }
+  var box=document.getElementById('filters');
+  ['All','UAAP','Gilas','Features'].forEach(function(t){
+    var b=document.createElement('button');b.type='button';b.className='btn line';b.textContent=t;b.setAttribute('aria-pressed',t==='All');
+    b.onclick=function(){[].forEach.call(box.children,function(c){c.setAttribute('aria-pressed',c===b);});show(t);};
+    box.appendChild(b);
+  });
+  show('All');
+  var x=0,y=0,cx=0,cy=0,raf=0,cur=null;
+  function follow(){
+    cx+=(x-cx)*(SF3.still?1:.16); cy+=(y-cy)*(SF3.still?1:.16);
+    peek.style.transform='translate('+cx+'px,'+cy+'px) rotate('+(SF3.still?0:Math.max(-10,Math.min(10,(x-cx)*.06)))+'deg)';
+    raf=(cur!==null||Math.abs(x-cx)>.5)?requestAnimationFrame(follow):0;
+  }
+  var kept={};
+  function open(row,px,py){
+    var i=row.getAttribute('data-i');
+    if(cur!==i){cur=i;if(!kept[i]){var t=document.createElement('div');t.innerHTML=SF3.cover(items[i].cover);kept[i]=t.firstChild;peek.appendChild(t.firstChild);}
+      [].forEach.call(peek.children,function(n){n.hidden=n!==kept[i];});}
+    var w=peek.offsetWidth,h=peek.offsetHeight;
+    x=Math.min(innerWidth-w-24,px+32); y=Math.max(12,Math.min(innerHeight-h-12,py-h/2));
+    if(!peek.classList.contains('on')){cx=x;cy=y;peek.classList.add('on');}
+    if(!raf) raf=requestAnimationFrame(follow);
+  }
+  function close(){cur=null;peek.classList.remove('on');}
+  list.addEventListener('pointermove',function(e){var row=e.target.closest('.row');if(row&&e.pointerType==='mouse')open(row,e.clientX,e.clientY);});
+  list.addEventListener('pointerleave',close);
+  list.addEventListener('focusin',function(e){var row=e.target.closest('.row');if(row&&row.matches(':focus-visible')){var r=row.getBoundingClientRect();open(row,r.left+r.width*.6,r.top+r.height/2);}});
+  list.addEventListener('focusout',close);
+  addEventListener('scroll',close,{passive:true});
+})();
+</script>
+</body>
+</html>

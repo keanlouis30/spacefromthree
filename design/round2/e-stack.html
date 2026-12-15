@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SF3 · E The Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Scroll-led: the wordmark's brackets open on scroll, then each reel lands on the last one. */
+.hero{height:190svh}
+.pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.mark{position:relative;display:flex;align-items:center;justify-content:center;width:100%}
+.mark b{font:900 clamp(150px,34vw,520px)/.8 var(--poster);display:block;will-change:transform}
+.mark .r{color:var(--accent)}
+.mark .mid{position:absolute;text-align:center;width:min(680px,70vw)}
+.mid h1{font-size:clamp(40px,7vw,110px)}
+.mid p{margin:18px auto 0;max-width:40ch;color:var(--muted)}
+.cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:800 14px var(--poster);letter-spacing:.24em;text-transform:uppercase}
+.stack{padding:0 var(--gutter) 12svh}
+.slab{position:sticky;top:calc(8svh + var(--i) * 14px);margin-bottom:14svh;height:min(74svh,640px);display:grid;grid-template-columns:1fr auto;border:2px solid var(--ink);background:var(--paper);transform-origin:50% 0;will-change:transform}
+.slab .words{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(20px,4vw,56px)}
+.slab h2{font-size:clamp(46px,7.4vw,128px)}
+.slab small{font:800 15px var(--poster);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.slab .cover{height:100%;width:auto;border-left:2px solid var(--ink)}
+.quote{background:var(--accent);color:var(--on-accent);padding:clamp(56px,9vw,140px) var(--gutter)}
+.quote h2{font-size:clamp(56px,11vw,190px);max-width:12ch}
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--ink);border-bottom:2px solid var(--ink)}
+.read a{background:var(--paper);padding:clamp(24px,4vw,56px);text-decoration:none;display:grid;gap:14px;transition:background .25s}
+.read a:hover{background:var(--paper-2)}
+.read h3{font-size:clamp(36px,4.6vw,76px)}
+.read small{font:800 14px var(--poster);letter-spacing:.2em;text-transform:uppercase}
+@media (max-width:760px){.slab .cover.live{justify-self:center}.slab{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:78svh}.slab .cover:not(.live){width:100%;height:100%;aspect-ratio:auto}.slab .cover{min-height:0;border-left:0;border-top:2px solid var(--ink)}.slab .words h2{font-size:clamp(38px,11vw,60px)}.read{grid-template-columns:1fr}.hero{height:160svh}}
+@media (prefers-reduced-motion:reduce){.hero{height:100svh}.slab{position:static}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">(sf3)</a><nav><a href="#reels">Reels</a><a href="#stories">Stories</a></nav><a class="btn line" href="https://www.instagram.com/spacefromthree/">Follow</a></header>
+<main>
+  <section class="hero" id="hero"><div class="pin">
+    <div class="mark">
+      <b class="l" id="pl" aria-hidden="true">(</b>
+      <div class="mid" id="mid"><h1 class="display">A third space for sports</h1><p>Not home, not the arena. A carefully crafted place where sports fans read, watch, and analyze together.</p></div>
+      <b class="r" id="pr" aria-hidden="true">)</b>
+    </div>
+    <div class="cue" id="cue">Scroll</div>
+  </div></section>
+  <section class="stack" id="reels" aria-label="Latest reels"></section>
+  <section class="quote"><h2 class="display">Stay for the breakdown.</h2></section>
+  <section class="read" id="stories" aria-label="Stories"></section>
+</main>
+<footer class="foot"><span>Space From Three · a carefully crafted third space for sports</span><a href="https://www.instagram.com/spacefromthree/">@spacefromthree</a></footer>
+<script src="shared.js"></script>
+<script>
+(function(){
+  var stack=document.getElementById('reels');
+  stack.innerHTML=SF3.reels.slice(0,4).map(function(r,i){
+    return '<article class="slab" style="--i:'+i+'"><div class="words"><small>'+r.tag+'</small><h2 class="display">'+r.title+'</h2><div><a class="btn" href="'+SF3.url(r.code)+'" target="_blank" rel="noopener">Watch the reel</a></div></div>'+SF3.cover(r)+'</article>';
+  }).join('');
+  document.getElementById('stories').innerHTML=SF3.stories.map(function(s){return '<a href="#"><small>'+s.tag+'</small><h3 class="display">'+s.title+'</h3><p>'+s.blurb+'</p></a>';}).join('');
+  if(SF3.still) return;
+  var hero=document.getElementById('hero'),pl=document.getElementById('pl'),pr=document.getElementById('pr'),mid=document.getElementById('mid'),cue=document.getElementById('cue');
+  var slabs=[].slice.call(stack.children),ticking=false;
+  function paint(){
+    ticking=false;
+    var h=hero.offsetHeight-innerHeight, p=Math.max(0,Math.min(1,-hero.getBoundingClientRect().top/h)), e=1-Math.pow(1-Math.min(1,p*1.4),3);
+    var room=Math.max(0,(innerWidth/2)-pl.offsetWidth-8);
+    pl.style.transform='translateX('+(-room*e+ (1-e)*-4)+'px)';
+    pr.style.transform='translateX('+(room*e+(1-e)*4)+'px)';
+    mid.style.opacity=Math.max(0,(e-.35)/.65); mid.style.transform='scale('+(.85+.15*e)+')';
+    cue.style.opacity=1-Math.min(1,p*4);
+    slabs.forEach(function(s,i){
+      var next=slabs[i+1]; if(!next){s.style.transform='';return;}
+      var gap=next.getBoundingClientRect().top-s.getBoundingClientRect().top, k=Math.max(0,Math.min(1,1-gap/s.offsetHeight));
+      s.style.transform='scale('+(1-k*.06)+')';
+    });
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(paint);}},{passive:true});
+  addEventListener('resize',paint);
+  paint();
+})();
+</script>
+</body>
+</html>

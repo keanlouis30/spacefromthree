@@ -1,0 +1,43 @@
+:root{
+  --paper:#f3efde; --paper-2:#e6e0c8; --ink:#0f0f0c; --muted:#4a473b;
+  --accent:#0a6b3b; --on-accent:#f3efde;
+  --poster:'Big Shoulders Display','Archivo Narrow',Impact,sans-serif; --body:'Archivo',Arial,sans-serif;
+  --gutter:clamp(16px,4vw,56px); --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--accent);color:var(--on-accent)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.display{font-family:var(--poster);font-weight:900;text-transform:uppercase;line-height:.84;text-wrap:balance}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--gutter);border-bottom:2px solid var(--ink);background:var(--paper)}
+.logo{font:900 30px var(--body);font-stretch:125%;text-decoration:none;letter-spacing:-.02em}
+.top nav{display:flex;gap:24px;font:800 15px var(--poster);letter-spacing:.16em;text-transform:uppercase}
+.top nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;font:900 16px var(--poster);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--paper);border:2px solid var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* Typographic stand-ins for reel covers. Real cover images drop into these boxes. */
+.cover{container-type:inline-size;position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/5;overflow:hidden;text-decoration:none;background:var(--ink);color:var(--paper);user-select:none}
+.cover.c-accent{background:var(--accent);color:var(--on-accent)}
+.cover.c-gold{background:#f2b705;color:var(--ink)}
+.cover.c-paper{background:var(--paper-2);color:var(--ink)}
+.cover.c-maroon{background:#6e1a28;color:var(--paper)}
+.cover[hidden]{display:none}
+.cover .k{font:800 6cqw var(--poster);letter-spacing:.2em;text-transform:uppercase;margin:8cqw 8cqw 0}
+.cover .big{font:900 68cqw/.78 var(--poster);text-transform:uppercase;white-space:nowrap;margin:0 6cqw}
+.cover .t{font:900 15cqw/.88 var(--poster);text-transform:uppercase;text-wrap:balance;margin:0 8cqw 8cqw}
+
+.cover.live{aspect-ratio:9/16}
+.cover .ig{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cover .ig iframe{width:400px;height:800px;border:0;transform-origin:0 0;opacity:0;transition:opacity .4s}
+.cover .ig iframe.on{opacity:1}
+
+.palette{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:5px;padding:6px;background:var(--paper);border:2px solid var(--ink)}
+.palette button{width:26px;height:26px;border:2px solid var(--ink);cursor:pointer}
+.palette button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:-7px;box-shadow:inset 0 0 0 4px var(--paper)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px var(--gutter) 84px;border-top:2px solid var(--ink);font-size:14px}
+@media (max-width:640px){.top nav{display:none}.palette{top:auto;bottom:6px;right:auto;left:50%;transform:translateX(-50%);flex-direction:row}.palette button{width:18px;height:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}

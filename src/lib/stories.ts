@@ -2,7 +2,6 @@ export interface Story {
   slug: string;
   title: string;
   tag: string;
-  kind: 'read' | 'video';
   blurb: string;
   body: string[];
 }
@@ -14,7 +13,6 @@ export const STORIES: Story[] = [
     slug: 'mamba-moments',
     title: 'Mamba moments',
     tag: 'Feature',
-    kind: 'read',
     blurb: 'A career in numbers: 5 titles, 2 Finals MVPs, 81 points in a night.',
     body: [
       'Five NBA championships. Two Finals MVPs. A league MVP, a scoring title, and 81 points in a single night.',
@@ -25,7 +23,6 @@ export const STORIES: Story[] = [
     slug: 'anatomy-of-a-superteam',
     title: 'Anatomy of a superteam',
     tag: 'Analysis',
-    kind: 'read',
     blurb: 'Big names attract attention. Few make a splash in the playoffs.',
     body: [
       'Superteams create the biggest buzz in the offseason, but most fail to make a splash in the playoffs.',
@@ -37,7 +34,6 @@ export const STORIES: Story[] = [
     slug: 'uaap-89-week-1-recap',
     title: 'UAAP 89 week 1',
     tag: 'Recap',
-    kind: 'read',
     blurb: 'Early guess on the Final 4, with key points for notable squads.',
     body: [
       'The first couple games of the UAAP have brought us some bangers and we’re here to talk all about it. Key players, clutch moments, schemes and tactics, we’re all glad college hoops are back.',
@@ -49,7 +45,6 @@ export const STORIES: Story[] = [
     slug: 'new-age-gilas',
     title: 'New age Gilas',
     tag: 'National team',
-    kind: 'read',
     blurb: 'Back-to-back statement wins in Window 4 without a naturalized player.',
     body: [
       'Gilas Pilipinas secured back-to-back statement wins in Window 4 of the 2027 FIBA World Cup Asian Qualifiers.',
@@ -60,7 +55,6 @@ export const STORIES: Story[] = [
     slug: 'rivalry-resurgence',
     title: 'Rivalry resurgence',
     tag: 'Preview',
-    kind: 'read',
     blurb: 'Taft and Katipunan clash for the hundredth time.',
     body: [
       'The age-old rivalry of Taft and Katipunan clash for the hundredth time tonight. The last time they went at it, DLSU knocked ADMU out of the F4. But this is a new year with new faces and both sides reloaded.',
@@ -71,20 +65,25 @@ export const STORIES: Story[] = [
     slug: 'uaap-weekend-recap',
     title: 'UAAP weekend recap',
     tag: 'Recap',
-    kind: 'read',
     blurb: 'Everything you missed this week at the U.',
     body: [
       'Everything you missed this week at the U. Starting from NU’s clutch win, to the drama-filled new-age rivalry of DLSU–UP. Stakes continue to rise as parity now reigns over the league, with FEU being the only team to lose just one game.',
     ],
   },
-  {
-    slug: 'weekend-in-60-seconds',
-    title: 'Weekend in 60 seconds',
-    tag: 'Video',
-    kind: 'video',
-    blurb: 'Highlights and breakdowns from every game day.',
-    body: ['Video coming soon.'],
-  },
 ];
+
+/* The big character on each story's card and tile. */
+export const STORY_MARKS: Record<string, string> = {
+  'mamba-moments': '24',
+  'anatomy-of-a-superteam': '5',
+  'new-age-gilas': '34',
+  'rivalry-resurgence': '100',
+  'uaap-89-week-1-recap': 'W1',
+  'uaap-weekend-recap': 'U',
+};
+
+/* The four pieces stacked on the homepage and listed over each reel. */
+export const FEATURED = ['mamba-moments', 'anatomy-of-a-superteam', 'new-age-gilas', 'rivalry-resurgence']
+  .map((slug) => STORIES.find((st) => st.slug === slug) as Story);
 
 export const storyBySlug = (slug: string) => STORIES.find((s) => s.slug === slug);

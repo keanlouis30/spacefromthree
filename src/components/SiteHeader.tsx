@@ -1,7 +1,5 @@
-'use client';
-
 import Link from 'next/link';
-import { useAuth } from '@/lib/auth';
+import { INSTAGRAM_URL } from '@/lib/reels';
 
 export function Logo() {
   return (
@@ -13,28 +11,18 @@ export function Logo() {
 }
 
 export function SiteHeader() {
-  const { user, ready, signOut } = useAuth();
   return (
     <header className="site-header">
       <div className="wrap bar">
         <Logo />
         <nav aria-label="Main">
           <ul>
+            <li><Link href="/reels">Reels</Link></li>
             <li><Link href="/stories">Stories</Link></li>
-            <li><Link href="/#standings">Standings</Link></li>
-            <li><Link href="/leagues">Fantasy</Link></li>
+            <li><Link href="/#index">Index</Link></li>
           </ul>
         </nav>
-        <div className="bar-actions">
-          {ready && user ? (
-            <>
-              <Link className="btn line" href="/leagues">My leagues</Link>
-              <button className="btn line" type="button" onClick={signOut}>Sign out</button>
-            </>
-          ) : (
-            <Link className="btn line" href="/sign-in">Sign in<span className="long">&nbsp;with Google</span></Link>
-          )}
-        </div>
+        <a className="btn line bar-cta" href={INSTAGRAM_URL}>Follow<span className="long">&nbsp;on Instagram</span></a>
       </div>
     </header>
   );

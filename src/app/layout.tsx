@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { AuthProvider } from '@/lib/auth';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 
 export const metadata: Metadata = {
   title: { default: 'Space From Three', template: '%s · Space From Three' },
-  description: 'A carefully crafted third space for sports. Read, watch, and draft UAAP and NCAA fantasy teams with your barkada.',
+  description: 'A carefully crafted third space for sports. Stories and reels on the UAAP, Gilas, and more.',
 };
 export const viewport: Viewport = { themeColor: '#f3efde', width: 'device-width', initialScale: 1 };
 
@@ -22,11 +21,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <AuthProvider>
-          <SiteHeader />
-          <main id="main">{children}</main>
-          <SiteFooter />
-        </AuthProvider>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

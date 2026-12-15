@@ -28,7 +28,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
             {story.body.map((p, i) => (<p key={i}>{p}</p>))}
           </div>
           <div className="cta">
-            <Link className="btn green" href="/leagues/new">Draft your team</Link>
+            <Link className="btn green" href="/reels">Watch the reels</Link>
             <Link className="btn line" href="/stories">More stories</Link>
           </div>
         </article>

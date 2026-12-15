@@ -11,6 +11,42 @@
         ],
         "createdAt": "2026-10-23T09:00:37.443Z",
         "reason": "assistant: the 10px borders are the CSS triangle in the .play button's ::before, which has no border-radius; the radius belongs to its circular parent"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "design/round2/d-rail.html"
+        ],
+        "createdAt": "2026-12-15T03:35:34.324Z",
+        "reason": "user confirmed: asked to keep the cream background and typography"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "design/round2/e-stack.html"
+        ],
+        "createdAt": "2026-12-15T03:56:48.857Z",
+        "reason": "user confirmed: asked to keep the cream background and typography"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "design/round2/f-index.html"
+        ],
+        "createdAt": "2026-12-15T03:56:49.031Z",
+        "reason": "user confirmed: asked to keep the cream background and typography"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/round2/e-stack.html"
+        ],
+        "createdAt": "2026-12-15T03:56:49.202Z",
+        "reason": "assistant: the flagged edge is the reel cover bleeding to the card border by design; the text column has its own padding"
       }
     ]
   }

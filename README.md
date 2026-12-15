@@ -1,6 +1,6 @@
 # Space From Three
 
-A carefully crafted third space for sports: editorial stories and video, plus a fantasy draft for UAAP and NCAA basketball.
+A carefully crafted third space for sports: the home for Space From Three's reels and stories.
 
 ## Run it
 
@@ -11,25 +11,22 @@ npm run dev
 
 Open http://localhost:3000.
 
-## What works today (demo build)
+## Pages
 
-- Landing page, stories, and article pages.
-- "Continue with Google" signs you in as a sample user (stored in localStorage).
-- Create a league (UAAP or NCAA, 4 to 10 teams, 30/60/90 second clock), then run a real snake draft against sample teams: pick clock, auto-pick on timeout, queue, search and filters, draft board, results.
-- Everything is saved in your browser. Players and stats are generated sample data, not real people.
+- `/` homepage: a scroll-driven reel slider, the four featured stories, and a filterable index of everything.
+- `/reels` every reel.
+- `/stories` written pieces and their article pages.
 
-## What is stubbed
+## Adding content
 
-| Piece | Today | To make it real |
-| --- | --- | --- |
-| Auth | `src/lib/auth.tsx`, fake user | Supabase Auth with the Google provider (`supabase.auth.signInWithOAuth({ provider: 'google' })`) |
-| Leagues and picks | `src/lib/draft.ts`, localStorage | Tables in `supabase/schema.sql`; Supabase Realtime on `picks` for multiplayer |
-| Players and stats | `src/lib/data.ts`, generated | Sync job reading uaap.livestats.ph and ncaa.livestats.ph into `players` and `player_game_stats` |
-| Articles | `src/lib/stories.ts`, excerpts from Instagram posts | `articles` table or a CMS |
+- **A reel:** add an entry at the top of `src/lib/reels.ts`. The code is the part after `/reel/` in the Instagram link. Also save the reel's cover as `public/reels/<code>.jpg` (9:16), which the pages use instead of loading Instagram. The homepage and `/reels` list them in that order.
+- **A story:** add an entry to `src/lib/stories.ts`, plus its card character in `STORY_MARKS`. `FEATURED` picks the four on the homepage.
 
-## Livestats notes
+Then deploy. On the homepage a reel opens on Instagram; `/reels` plays them in place through Instagram's official embed, which loads Instagram's script.
 
-The sites serve server-rendered HTML with no JSON API. Tournament pages live at `/tournaments/uaap-season-89-men-s-basketball` and each game at `?game_id=N`, with box scores per game. A scheduled job should fetch new games, parse the box scores, and upsert them. Fantasy points: 1 per point, 1.2 per rebound, 1.5 per assist, 3 per steal, 3 per block, minus 1 per turnover.
+## Fantasy draft
+
+Shelved for now. The demo build (leagues, snake draft room, mock sign-in) is in git history up to commit `f0dfa3b`. `supabase/schema.sql` is kept for when it returns.
 
 ## Deploy
 
@@ -43,4 +40,4 @@ On the box, as your normal user: `bash scripts/deploy.sh` (pull, build, publish 
 
 ## Design
 
-Editorial look matched to the @spacefromthree Instagram: cream paper, black ink, one green, heavy poster type (Big Shoulders Display) with Archivo for text. The static design studies are in `design/`.
+Editorial look matched to the @spacefromthree Instagram: cream paper, black ink, one green (purple and gold on story cards), heavy poster type (Big Shoulders Display) with Archivo for text. The static design studies are in `design/`.
