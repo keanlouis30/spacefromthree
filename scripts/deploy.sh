@@ -77,6 +77,10 @@ cp -r .next/standalone "$RELEASE"
 mkdir -p "$RELEASE/.next"
 cp -r .next/static "$RELEASE/.next/static"
 [ ! -d public ] || cp -r public "$RELEASE/public"
+# The service sees releases as read-only. Next caches resized images in .next/cache, so point that at the
+# unit's private /tmp (PrivateTmp=true). It empties on restart and simply refills.
+rm -rf "$RELEASE/.next/cache"
+ln -s /tmp "$RELEASE/.next/cache"
 ln -sfn "$RELEASE" "$SITE_ROOT/current.tmp"
 mv -T "$SITE_ROOT/current.tmp" "$SITE_ROOT/current"   # atomic swap
 ls -1dt "$SITE_ROOT"/releases/*/ | tail -n +$((KEEP_RELEASES + 1)) | xargs -r rm -rf
